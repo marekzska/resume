@@ -22,12 +22,15 @@ i18n
     react: { useSuspense: false },
   })
 
-i18n.on('languageChanged', (lng) => {
-  document.documentElement.lang = lng
+const syncDocument = () => {
+  document.documentElement.lang = i18n.resolvedLanguage ?? 'en'
   document.title = i18n.t('meta.title')
-})
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', i18n.t('meta.description'))
+}
 
-document.documentElement.lang = i18n.resolvedLanguage ?? 'en'
-document.title = i18n.t('meta.title')
+i18n.on('languageChanged', syncDocument)
+syncDocument()
 
 export default i18n
