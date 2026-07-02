@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import fs from 'node:fs'
 import path from 'node:path'
 
 function preloadFonts(): Plugin {
@@ -32,8 +33,25 @@ function preloadFonts(): Plugin {
   }
 }
 
+// public/sitemap.xml carries a placeholder <lastmod>; keep it truthful per deploy.
+function stampSitemap(): Plugin {
+  return {
+    name: 'stamp-sitemap',
+    apply: 'build',
+    closeBundle() {
+      const file = path.resolve(__dirname, 'dist/sitemap.xml')
+      if (!fs.existsSync(file)) return
+      const today = new Date().toISOString().slice(0, 10)
+      fs.writeFileSync(
+        file,
+        fs.readFileSync(file, 'utf8').replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${today}</lastmod>`),
+      )
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadFonts()],
+  plugins: [react(), tailwindcss(), preloadFonts(), stampSitemap()],
   resolve: {
     // Consume the workspace library from source so dev/build never depend on a
     // prebuilt dist; the published dist is still built+validated for npm.
