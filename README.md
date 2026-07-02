@@ -52,5 +52,8 @@ pointer. A data↔locale parity test guards that every project has EN + SK copy.
 
 ## CI
 
-GitHub Actions runs build → lint → test on every push and PR. A separate
-release workflow publishes `warm-motion` to npm on a GitHub Release.
+GitHub Actions runs build → lint → test → smoke on every push and PR. The
+smoke step packs `warm-motion` like `npm publish` would and verifies the
+tarball's exports resolve and load — the site dogfoods the library from
+source, so nothing else exercises the published artifact. A separate release
+workflow publishes `warm-motion` to npm on a GitHub Release.

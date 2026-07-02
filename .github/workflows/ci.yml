@@ -20,3 +20,5 @@ jobs:
       - run: npm run build
       - run: npm run lint
       - run: npm test
+      # The site consumes warm-motion from source (vite alias), so verify the published artifact separately.
+      - run: npm run smoke

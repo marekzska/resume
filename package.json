@@ -12,7 +12,8 @@
     "build": "npm run build:lib && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "npm -w warm-motion run test && vitest run"
+    "test": "npm -w warm-motion run test && vitest run",
+    "smoke": "node scripts/smoke-warm-motion.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.2.9",
