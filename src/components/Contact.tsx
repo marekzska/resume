@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react'
-import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { m, useReducedMotion, type Variants } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/Button'
 import { work } from '@/data/work'
@@ -24,7 +24,7 @@ export function Contact() {
   const magneticRef = useMagnetic<HTMLAnchorElement>()
   const reduced = useReducedMotion()
 
-  // Reduced motion → motion.* render as plain elements with no animation props.
+  // Reduced motion → m.* render as plain elements with no animation props.
   const group = reduced
     ? {}
     : {
@@ -37,20 +37,20 @@ export function Contact() {
 
   return (
     <section id="contact" className="px-gutter py-section">
-      <motion.div className="mx-auto max-w-6xl" {...group}>
-        <motion.h2 {...item} className="lit font-display text-h1">
+      <m.div className="mx-auto max-w-6xl" {...group}>
+        <m.h2 {...item} className="lit font-display text-h1">
           {t('contact.title')}
-        </motion.h2>
-        <motion.p {...item} className="mt-6 max-w-2xl font-sans text-lead text-muted">
+        </m.h2>
+        <m.p {...item} className="mt-6 max-w-2xl font-sans text-lead text-muted">
           {t('contact.line')}
-        </motion.p>
-        <motion.div {...item} className="mt-10">
+        </m.p>
+        <m.div {...item} className="mt-10">
           <Button ref={magneticRef} href={`mailto:${EMAIL}`}>
             <Mail aria-hidden className="size-4" />
             {t('contact.email')}
           </Button>
-        </motion.div>
-        <motion.ul
+        </m.div>
+        <m.ul
           {...item}
           className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-sans text-small"
         >
@@ -78,8 +78,8 @@ export function Contact() {
               </a>
             </li>
           ))}
-        </motion.ul>
-      </motion.div>
+        </m.ul>
+      </m.div>
     </section>
   )
 }
