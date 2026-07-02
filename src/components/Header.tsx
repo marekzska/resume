@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/cn'
 import { useScrolled } from '@/hooks/useScrolled'
@@ -14,12 +14,16 @@ export function Header() {
 
   const cluster = (
     <div className="flex items-center gap-6">
-      <nav className="hidden items-center gap-6 md:flex">
+      <nav className="flex items-center gap-6">
         {SECTION_IDS.map((id) => (
           <a
             key={id}
             href={`#${id}`}
-            className="link-underline font-sans text-small text-muted transition-colors hover:text-parchment"
+            className={cn(
+              'link-underline font-sans text-small text-muted transition-colors hover:text-parchment',
+              // On small screens only the contact link fits next to the logo and toggle.
+              id !== 'contact' && 'hidden md:inline',
+            )}
           >
             {t(`nav.${id}`)}
           </a>
@@ -45,13 +49,13 @@ export function Header() {
         {reduced ? (
           cluster
         ) : (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: NAV_DELAY, duration: NAV_DURATION }}
           >
             {cluster}
-          </motion.div>
+          </m.div>
         )}
       </div>
     </header>
