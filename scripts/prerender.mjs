@@ -47,6 +47,7 @@ let skPage = template
 for (const [needle, label] of [
   ['<html lang="sk">', 'html lang'],
   [sk.meta.title, 'localized title'],
+  [sk.meta.description, 'localized description'],
   [`rel="canonical" href="${ORIGIN}/sk/"`, 'sk canonical'],
 ]) {
   if (!skPage.includes(needle)) throw new Error(`prerender: sk page is missing ${label}`)

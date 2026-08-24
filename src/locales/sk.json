@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Marek Žiška — React vývojár pre admin a back-office systémy",
-    "description": "Frontend vývojár v Prahe so špecializáciou na back-office systémy: administračné rozhrania, dátové tabuľky, komplexné formuláre, rolové oprávnenia. React a TypeScript, päť rokov v produkcii. Praha aj remote."
+    "description": "Frontend vývojár v Prahe so špecializáciou na back-office systémy: administračné rozhrania, dátové tabuľky, komplexné formuláre, rolové oprávnenia. Päť rokov frontendu v produkcii, prevažne React a TypeScript. Praha aj remote."
   },
   "nav": {
     "work": "Práca",
@@ -22,7 +22,7 @@
   "work": {
     "label": "Admin platformy",
     "title": "Systémy, na ktorých firmy stoja",
-    "intro": "Všetko klientská práca, všetko pod NDA — takže žiadne mená, žiadne screenshoty, žiadne odkazy. Čo ukázať môžem, je tvar a mierka. A nič z toho nie je prifúknuté. Tri zo štyroch platforiem, popísané na rovinu:",
+    "intro": "Všetko klientska práca, všetko pod NDA — takže žiadne mená, žiadne screenshoty, žiadne odkazy. Čo ukázať môžem, je tvar a mierka. A nič z toho nie je prifúknuté. Tri zo štyroch platforiem, popísané na rovinu:",
     "hardLabel": "Ťažké časti",
     "cmms": {
       "domain": "Facility · údržba",
@@ -67,7 +67,8 @@
     "label": "Dôkaz naživo",
     "title": "Screenshoty nemám. Tu je funkčný výsek.",
     "intro": "Malá fiktívna tímová konzola postavená na rovnakom stacku, aký používam v produkcii — TanStack Table, React Hook Form, Zod. Zotrieďte, vyfiltrujte, prepnite rolu, upravte riadok: každodenná mechanika back officeu v mierke 1 : 100.",
-    "note": "Fiktívne dáta, skutočný kód — žije v repozitári tejto stránky na GitHube.",
+    "note": "Fiktívne dáta, skutočný kód —",
+    "noteLink": "žije v repozitári tejto stránky na GitHube.",
     "console": {
       "title": "Tímová konzola",
       "tag": "fiktívne dáta · skutočný stack"
@@ -93,9 +94,9 @@
       "updated": "Upravené"
     },
     "status": {
-      "active": "Aktívny",
-      "invited": "Pozvaný",
-      "suspended": "Pozastavený"
+      "active": "Aktívne",
+      "invited": "Pozvané",
+      "suspended": "Pozastavené"
     },
     "edit": {
       "title": "Upraviť člena",
@@ -131,7 +132,7 @@
   "approach": {
     "label": "Prístup",
     "title": "Ako pracujem",
-    "quoteLabel": "Čistý kód",
+    "quoteLabel": "V skratke",
     "quote": "Čistý kód. Žiadny balast.",
     "p1": "Najprv plánujem, potom staviam. Asi viac, než je zdravé — viem stráviť hodiny rozhodovaním, čo presne má daná vec byť, ešte predtým, než napíšem jediný riadok. Znie to zdĺhavo. Znamená to, že málokedy musím prácu zahodiť.",
     "p2": "Nie som vývojár, čo vymýšľa už vymyslené. Keď existuje dobrá knižnica, použijem ju. Keď neexistuje, napíšem to poriadne a nenechám za sebou neporiadok. Čistý kód, žiadny balast, nič, čo tam je len naoko.",

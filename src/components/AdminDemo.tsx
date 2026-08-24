@@ -49,7 +49,18 @@ export function AdminDemo() {
           )}
         </div>
         <Reveal>
-          <p className="mt-6 font-mono text-mono-ish uppercase text-muted">{t('proof.note')}</p>
+          <p className="mt-6 font-mono text-mono-ish uppercase text-muted">
+            {t('proof.note')}{' '}
+            <a
+              href="https://github.com/marekzska/resume"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${t('proof.noteLink')} ${t('a11y.newTab')}`}
+              className="link-underline text-parchment/80 transition-colors hover:text-parchment"
+            >
+              {t('proof.noteLink')}
+            </a>
+          </p>
         </Reveal>
       </div>
     </section>

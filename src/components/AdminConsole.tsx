@@ -199,7 +199,9 @@ export default function AdminConsole() {
         {t(`proof.roleNote.${role}`)}
       </p>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
+      {/* grid-cols-1 (minmax(0,1fr)) matters: without it the implicit column
+          auto-sizes to the 560px table and clips the whole card on mobile. */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="px-5 py-4">
           <input
             type="search"
@@ -211,6 +213,7 @@ export default function AdminConsole() {
           />
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse font-sans text-small text-muted">
+              <caption className="sr-only">{t('proof.console.title')}</caption>
               <thead>
                 {table.getHeaderGroups().map((headerGroup) => (
                   <tr key={headerGroup.id}>
@@ -219,6 +222,7 @@ export default function AdminConsole() {
                       return (
                         <th
                           key={header.id}
+                          scope="col"
                           aria-sort={
                             sortDir === 'asc'
                               ? 'ascending'
@@ -253,7 +257,7 @@ export default function AdminConsole() {
                   <tr
                     key={row.id}
                     tabIndex={0}
-                    aria-selected={row.original.id === selectedId}
+                    aria-current={row.original.id === selectedId ? 'true' : undefined}
                     onClick={() => setSelectedId(row.original.id)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
@@ -289,29 +293,32 @@ export default function AdminConsole() {
           <h4 className="font-mono text-mono-ish uppercase text-parchment">{t('proof.edit.title')}</h4>
           {selected ? (
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4 space-y-4">
-              <Field label={t('proof.edit.name')} error={errors.name?.message}>
+              <Field label={t('proof.edit.name')} error={errors.name?.message} errorId="demo-name-error">
                 <input
                   {...register('name')}
                   disabled={!canEditIdentity}
                   aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? 'demo-name-error' : undefined}
                   className={inputCls}
                 />
               </Field>
-              <Field label={t('proof.edit.email')} error={errors.email?.message}>
+              <Field label={t('proof.edit.email')} error={errors.email?.message} errorId="demo-email-error">
                 <input
                   type="email"
                   {...register('email')}
                   disabled={!canEditIdentity}
                   aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? 'demo-email-error' : undefined}
                   className={inputCls}
                 />
               </Field>
-              <Field label={t('proof.edit.quota')} error={errors.quota?.message}>
+              <Field label={t('proof.edit.quota')} error={errors.quota?.message} errorId="demo-quota-error">
                 <input
                   type="number"
                   {...register('quota')}
                   disabled={!canEditOps}
                   aria-invalid={!!errors.quota}
+                  aria-describedby={errors.quota ? 'demo-quota-error' : undefined}
                   className={inputCls}
                 />
               </Field>
@@ -353,10 +360,12 @@ export default function AdminConsole() {
 function Field({
   label,
   error,
+  errorId,
   children,
 }: {
   label: string
   error?: string
+  errorId?: string
   children: React.ReactNode
 }) {
   return (
@@ -364,7 +373,7 @@ function Field({
       <span className="mb-1.5 block font-mono text-mono-ish uppercase text-muted">{label}</span>
       {children}
       {error && (
-        <span role="alert" className="mt-1.5 block font-sans text-small text-ember">
+        <span id={errorId} role="alert" className="mt-1.5 block font-sans text-small text-ember">
           {error}
         </span>
       )}

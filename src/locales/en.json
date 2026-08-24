@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Marek Žiška — React Developer for Admin & Back-Office Systems",
-    "description": "Front-end developer in Prague specialising in back-office systems: admin interfaces, data-heavy tables, complex forms, role-based permissions. React & TypeScript, five years in production. Open to Prague and remote roles."
+    "description": "Front-end developer in Prague specialising in back-office systems: admin interfaces, data-heavy tables, complex forms, role-based permissions. Five years of front-end work in production, most of it React & TypeScript. Open to Prague and remote roles."
   },
   "nav": {
     "work": "Work",
@@ -67,7 +67,8 @@
     "label": "Working proof",
     "title": "No screenshots. A working slice instead.",
     "intro": "A small fictional team console, built with the same stack I use in production — TanStack Table, React Hook Form, Zod. Sort it, filter it, switch roles, edit a row: the everyday mechanics of a back office, at 1:100 scale.",
-    "note": "Fictional data, real code — it lives in this site's repository on GitHub.",
+    "note": "Fictional data, real code —",
+    "noteLink": "it lives in this site's repository on GitHub.",
     "console": {
       "title": "Team console",
       "tag": "fictional data · real stack"
@@ -131,7 +132,7 @@
   "approach": {
     "label": "Approach",
     "title": "How I work",
-    "quoteLabel": "Clean code",
+    "quoteLabel": "The short version",
     "quote": "Clean code. No clutter.",
     "p1": "I plan before I build. Probably more than is normal — I'll spend hours deciding exactly what a thing should be before I write a line of it. It sounds tedious. It means I rarely have to throw work away.",
     "p2": "I'm not the developer who reinvents what already exists. If there's a good library, I use it. If there isn't, I build it carefully and don't leave a mess. Clean code, no clutter, nothing that's there just to look clever.",
