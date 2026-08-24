@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build:lib": "npm -w warm-motion run build",
-    "build": "npm run build:lib && tsc -b && vite build",
+    "build": "npm run build:lib && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "npm -w warm-motion run test && vitest run",
@@ -18,17 +18,21 @@
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.2.9",
     "@fontsource-variable/geist": "^5.2.9",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@hookform/resolvers": "^5.9.1",
+    "@tanstack/react-table": "^8.21.3",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "i18next": "^26.3.1",
-    "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^1.18.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
+    "react-hook-form": "^7.86.0",
     "react-i18next": "^17.0.8",
     "tailwind-merge": "^3.6.0",
-    "warm-motion": "*"
+    "warm-motion": "*",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

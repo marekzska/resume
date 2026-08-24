@@ -12,7 +12,7 @@ function preloadFonts(): Plugin {
       handler(html, ctx) {
         if (!ctx.bundle) return html
         const fonts = Object.keys(ctx.bundle).filter((file) =>
-          /(fraunces-latin-standard|geist-latin-wght)-normal-[\w-]+\.woff2$/.test(file),
+          /(fraunces-latin-standard|geist-latin-wght|geist-mono-latin-wght)-normal-[\w-]+\.woff2$/.test(file),
         )
         return {
           html,
@@ -33,7 +33,7 @@ function preloadFonts(): Plugin {
   }
 }
 
-// public/sitemap.xml carries a placeholder <lastmod>; keep it truthful per deploy.
+// public/sitemap.xml carries placeholder <lastmod> dates; keep them truthful per deploy.
 function stampSitemap(): Plugin {
   return {
     name: 'stamp-sitemap',
@@ -44,7 +44,7 @@ function stampSitemap(): Plugin {
       const today = new Date().toISOString().slice(0, 10)
       fs.writeFileSync(
         file,
-        fs.readFileSync(file, 'utf8').replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${today}</lastmod>`),
+        fs.readFileSync(file, 'utf8').replace(/<lastmod>.*?<\/lastmod>/g, `<lastmod>${today}</lastmod>`),
       )
     },
   }

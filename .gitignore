@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# NDA-adjacent walkthrough notes — never commit (public repo)
+portfolionotes*.md
+flormsportfolionotes.md

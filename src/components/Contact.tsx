@@ -1,85 +1,54 @@
 import { Mail } from 'lucide-react'
-import { m, useReducedMotion, type Variants } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { Reveal, useMagnetic } from 'warm-motion'
 import { Button } from '@/components/Button'
-import { work } from '@/data/work'
-import { useMagnetic } from 'warm-motion'
-import { EASE, REVEAL_DURATION, REVEAL_RISE, REVEAL_STAGGER } from '@/lib/motion'
+import { SectionHeader } from '@/components/SectionHeader'
+import { REVEAL_STAGGER } from '@/lib/motion'
 
 const EMAIL = 'marekzska@gmail.com'
-const GITHUB_URL = 'https://github.com/marekzska'
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: REVEAL_STAGGER } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: REVEAL_RISE },
-  visible: { opacity: 1, y: 0, transition: { duration: REVEAL_DURATION, ease: EASE } },
-}
+const PROFILES = [
+  { key: 'github', url: 'https://github.com/marekzska' },
+  { key: 'linkedin', url: 'https://www.linkedin.com/in/marekzska/' },
+]
 
 export function Contact() {
   const { t } = useTranslation()
   const magneticRef = useMagnetic<HTMLAnchorElement>()
-  const reduced = useReducedMotion()
-
-  // Reduced motion → m.* render as plain elements with no animation props.
-  const group = reduced
-    ? {}
-    : {
-        variants: containerVariants,
-        initial: 'hidden' as const,
-        whileInView: 'visible' as const,
-        viewport: { once: true, margin: '-15%' },
-      }
-  const item = reduced ? {} : { variants: itemVariants }
 
   return (
     <section id="contact" className="px-gutter py-section">
-      <m.div className="mx-auto max-w-6xl" {...group}>
-        <m.h2 {...item} className="lit font-display text-h1">
-          {t('contact.title')}
-        </m.h2>
-        <m.p {...item} className="mt-6 max-w-2xl font-sans text-lead text-muted">
-          {t('contact.line')}
-        </m.p>
-        <m.div {...item} className="mt-10">
-          <Button ref={magneticRef} href={`mailto:${EMAIL}`}>
-            <Mail aria-hidden className="size-4" />
-            {t('contact.email')}
-          </Button>
-        </m.div>
-        <m.ul
-          {...item}
-          className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-sans text-small"
-        >
-          <li>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${t('contact.github')} ${t('a11y.newTab')}`}
-              className="link-underline text-muted transition-colors hover:text-parchment"
-            >
-              {t('contact.github')}
-            </a>
-          </li>
-          {work.map((item) => (
-            <li key={item.key}>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${item.name} ${t('a11y.newTab')}`}
-                className="link-underline text-muted transition-colors hover:text-parchment"
-              >
-                {item.name}
-              </a>
-            </li>
-          ))}
-        </m.ul>
-      </m.div>
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader numeral="06" label={t('contact.label')} title={t('contact.title')} />
+        <Reveal delay={REVEAL_STAGGER}>
+          <p className="mt-6 max-w-2xl font-sans text-lead text-muted">{t('contact.line')}</p>
+        </Reveal>
+        <Reveal delay={REVEAL_STAGGER * 2}>
+          <div className="mt-10">
+            <Button ref={magneticRef} href={`mailto:${EMAIL}`}>
+              <Mail aria-hidden className="size-4" />
+              {t('contact.email')}
+            </Button>
+          </div>
+        </Reveal>
+        <Reveal delay={REVEAL_STAGGER * 3}>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-sans text-small">
+            {PROFILES.map((profile) => (
+              <li key={profile.key}>
+                <a
+                  href={profile.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${t(`contact.${profile.key}`)} ${t('a11y.newTab')}`}
+                  className="link-underline text-muted transition-colors hover:text-parchment"
+                >
+                  {t(`contact.${profile.key}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
     </section>
   )
 }

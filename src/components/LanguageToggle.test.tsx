@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import i18n from '@/lib/i18n'
 import { LanguageToggle } from './LanguageToggle'
 
@@ -8,16 +8,19 @@ describe('LanguageToggle', () => {
     await i18n.changeLanguage('en')
   })
 
-  it('reflects the active language with aria-pressed', () => {
+  it('renders both languages as real links to their prerendered URLs', () => {
     render(<LanguageToggle />)
-    expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'SK' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'SK' })).toHaveAttribute('href', '/sk/')
   })
 
-  it('switches language on click', async () => {
+  it('marks the active language with aria-current', async () => {
     render(<LanguageToggle />)
-    fireEvent.click(screen.getByRole('button', { name: 'SK' }))
-    await waitFor(() => expect(i18n.resolvedLanguage).toBe('sk'))
-    expect(screen.getByRole('button', { name: 'SK' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'SK' })).not.toHaveAttribute('aria-current')
+
+    await i18n.changeLanguage('sk')
+    expect(screen.getByRole('link', { name: 'SK' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'EN' })).not.toHaveAttribute('aria-current')
   })
 })

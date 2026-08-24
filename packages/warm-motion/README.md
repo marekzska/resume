@@ -57,7 +57,9 @@ const ref = useMagnetic<HTMLAnchorElement>({ strength: 0.35, radius: 140, maxOff
 
 ### `<Reveal>`
 Fades (and optionally rises) children into view once, when scrolled near. Renders
-a plain wrapper with no animation under reduced motion.
+a plain wrapper with no animation under reduced motion. SSR-safe: on the server
+and during hydration it renders the plain wrapper too, so prerendered HTML stays
+fully visible and the animation only arms after hydration.
 
 ```tsx
 <Reveal delay={0.08} rise>

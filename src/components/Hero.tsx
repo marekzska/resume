@@ -1,41 +1,44 @@
-import { m, useReducedMotion } from 'framer-motion'
+import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
-import { EASE, HERO_DELAY, HERO_DURATION, HERO_RISE } from '@/lib/motion'
 
+const FACT_KEYS = ['stack', 'platforms', 'location'] as const
+
+/**
+ * Entrances are pure CSS (`.hero-rise`), not framer-motion: the prerendered
+ * HTML ships fully visible for crawlers, the h1 paints immediately (LCP), and
+ * the supporting lines rise in at first paint without waiting for hydration.
+ */
 export function Hero() {
   const { t } = useTranslation()
-  const reduced = useReducedMotion()
-
-  if (reduced) {
-    return (
-      <section id="hero" className="flex min-h-dvh flex-col justify-center px-gutter">
-        <div className="mx-auto w-full max-w-6xl">
-          <h1 className="lit font-display text-display">{t('hero.name')}</h1>
-          <p className="mt-6 max-w-2xl font-sans text-lead text-muted">{t('hero.stance')}</p>
-        </div>
-      </section>
-    )
-  }
 
   return (
-    <section id="hero" className="flex min-h-dvh flex-col justify-center px-gutter">
+    <section id="hero" className="flex min-h-dvh flex-col justify-center px-gutter pb-16 pt-28">
       <div className="mx-auto w-full max-w-6xl">
-        <m.h1
-          className="lit font-display text-display"
-          initial={{ opacity: 0, clipPath: 'inset(100% 0 0 0)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
-          transition={{ duration: HERO_DURATION, ease: EASE }}
-        >
-          {t('hero.name')}
-        </m.h1>
-        <m.p
-          className="mt-6 max-w-2xl font-sans text-lead text-muted"
-          initial={{ opacity: 0, y: HERO_RISE }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: HERO_DURATION, ease: EASE, delay: HERO_DELAY + 0.2 }}
-        >
-          {t('hero.stance')}
-        </m.p>
+        <p className="hero-rise font-mono text-mono-ish uppercase text-muted">
+          {t('hero.eyebrow')}
+        </p>
+        <h1 className="lit mt-8 max-w-5xl font-display text-display text-balance">
+          {/* Words wrapped in nowrap spans: lines may break only at spaces, never
+              inside a hyphenated word ("Front-\nend" looked broken on mobile). */}
+          {t('hero.headline')
+            .split(' ')
+            .map((word, index) => (
+              <Fragment key={index}>
+                {index > 0 && ' '}
+                <span className="whitespace-nowrap">{word}</span>
+              </Fragment>
+            ))}
+        </h1>
+        <p className="hero-rise hero-rise-2 mt-10 max-w-2xl font-sans text-lead text-muted">
+          {t('hero.lead')}
+        </p>
+        <ul className="hero-rise hero-rise-3 mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-hairline pt-5">
+          {FACT_KEYS.map((key) => (
+            <li key={key} className="font-mono text-mono-ish uppercase text-parchment/70">
+              {t(`hero.facts.${key}`)}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

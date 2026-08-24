@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Marek Žiška — Front-End Developer",
-    "description": "Marek Žiška — front-end developer in Prague. React, TypeScript, and internationalization, shipped faithfully and on time."
+    "title": "Marek Žiška — React Developer for Admin & Back-Office Systems",
+    "description": "Front-end developer in Prague specialising in back-office systems: admin interfaces, data-heavy tables, complex forms, role-based permissions. React & TypeScript, five years in production. Open to Prague and remote roles."
   },
   "nav": {
     "work": "Work",
@@ -10,52 +10,157 @@
     "contact": "Contact"
   },
   "hero": {
-    "name": "Marek Žiška",
-    "stance": "I build the front end. Faithfully. On time. Without drama."
+    "eyebrow": "Marek Žiška · Front-end developer · Prague",
+    "headline": "Front-end for the back office.",
+    "lead": "Admin interfaces, data-heavy tables, complex forms, role-based permissions — the software customers never see and companies run on. Five years of front-end work; the last three and a half almost entirely React and TypeScript on production back-office systems.",
+    "facts": {
+      "stack": "React · TypeScript",
+      "platforms": "4 production admin platforms",
+      "location": "Prague / remote"
+    }
   },
   "work": {
-    "title": "Work",
+    "label": "Admin platforms",
+    "title": "The systems companies run on",
+    "intro": "All client work, all under NDA — so no names, no screenshots, no links. What I can show is shape and scale, and none of it is inflated. Three of the four platforms, described honestly:",
+    "hardLabel": "The hard parts",
+    "cmms": {
+      "domain": "Facilities · maintenance",
+      "title": "Maintenance platform for industrial parks",
+      "p1": "A CMMS for a landlord operating 87 industrial and logistics parks with 800 tenant organizations. Eight user roles across both sides of the landlord–tenant relationship — admins, property managers, technicians, external suppliers, tenants — with modules and even individual fields gated by role. Eleven modules: ticketing, dispatch, warranties, planned events, bulk Excel import, and a map-based roof-access workflow where hand-drawn roof zones feed both warranties and time-bound contractor access.",
+      "p2": "A 14-column, user-reorderable ticket table over genuinely server-driven pagination and filtering; a six-state ticket lifecycle with SLA deadlines auto-computed from priority; cascading location selects that must invalidate downstream choices correctly; a field-level audit trail rendered as a readable diff feed; and a two-way sync with a third-party facility platform — a state-machine crosswalk where “don't send” is a valid mapping.",
+      "facts": {
+        "parks": "industrial parks",
+        "tenants": "tenant organizations",
+        "roles": "user roles",
+        "columns": "columns in the ticket table",
+        "states": "ticket lifecycle states"
+      }
+    },
+    "b2b": {
+      "domain": "B2B · loyalty & ordering",
+      "title": "Partner portal for a B2B distributor",
+      "p1": "CRM, loyalty engine and ordering portal in one, for a distributor of agricultural inputs. Seventeen API resource types across twenty-plus screens: customer records and multi-step onboarding, invoice approval feeding a points program, voucher redemption, and orders placed on customers' behalf — all sitting on tiered, negotiated pricing.",
+      "p2": "Three parallel price lists on every product, where the points-versus-discount split is itself versioned over dated validity windows — the same invoice computes differently depending on when it was issued; a discount-rules engine (quantity and revenue-threshold rules) that has to compose with that pricing without double-stacking; and fully server-driven tables — the 12-column invoice view paginates, sorts and filters through the API, not in the browser.",
+      "facts": {
+        "resources": "API resource types",
+        "screens": "distinct screens",
+        "tiers": "pricing tiers",
+        "columns": "columns, largest table",
+        "states": "order lifecycle states"
+      }
+    },
+    "eshop": {
+      "domain": "E-commerce · operations",
+      "title": "Storefront with an ERP-style back office",
+      "p1": "One Next.js codebase serving two audiences off one auth session: a public storefront, and the internal console behind it — orders, products and pricing, customers with a loyalty program, staff management, newsletter tracking. Master–detail tables throughout the admin; a three-step checkout wired to a card gateway and a parcel-locker courier.",
+      "p2": "Keeping the storefront safe for anonymous visitors while genuinely protecting admin routes on the same session — role-based UI down to a disabled buy button for admin accounts, with no flash of the wrong state; an order model reconciling dual ex/incl-VAT pricing, loyalty discounts and manual status edits against updates arriving from payment and shipping providers; and a repeatable variant editor with live-computed VAT-inclusive prices.",
+      "facts": {
+        "surfaces": "audiences, one session",
+        "views": "master–detail views",
+        "forms": "distinct form types",
+        "checkout": "checkout steps"
+      }
+    }
+  },
+  "proof": {
+    "label": "Working proof",
+    "title": "No screenshots. A working slice instead.",
+    "intro": "A small fictional team console, built with the same stack I use in production — TanStack Table, React Hook Form, Zod. Sort it, filter it, switch roles, edit a row: the everyday mechanics of a back office, at 1:100 scale.",
+    "note": "Fictional data, real code — it lives in this site's repository on GitHub.",
+    "console": {
+      "title": "Team console",
+      "tag": "fictional data · real stack"
+    },
+    "role": {
+      "label": "Acting as",
+      "admin": "Admin",
+      "ops": "Operations",
+      "viewer": "Read-only"
+    },
+    "roleNote": {
+      "admin": "Admin edits everything — including identity fields.",
+      "ops": "Operations can adjust quota and status. Identity fields are locked.",
+      "viewer": "Read-only means exactly that. Editing is off."
+    },
+    "search": "Filter by name or region…",
+    "empty": "No people match that filter.",
+    "columns": {
+      "name": "Name",
+      "region": "Region",
+      "quota": "Monthly quota",
+      "status": "Status",
+      "updated": "Updated"
+    },
+    "status": {
+      "active": "Active",
+      "invited": "Invited",
+      "suspended": "Suspended"
+    },
+    "edit": {
+      "title": "Edit member",
+      "select": "Select a row to edit it.",
+      "name": "Full name",
+      "email": "Email",
+      "quota": "Monthly quota",
+      "status": "Status",
+      "save": "Save changes",
+      "saved": "Saved."
+    },
+    "errors": {
+      "name": "At least 2 characters.",
+      "email": "That's not an email address.",
+      "quota": "Between 0 and 500."
+    }
+  },
+  "sites": {
+    "label": "Public work",
+    "title": "Also shipped",
+    "intro": "Not everything is locked behind an NDA. Sites I can actually link:",
     "viewSite": "View site",
     "askura": {
-      "desc": "A site for a pest-control company — Next.js, CMS-driven blog, built solo from the designs and shipped end to end. A clean, working website. It does its job."
+      "desc": "Pest-control company site — Next.js with a CMS-driven blog, taken from designs to production solo."
     },
     "almiro": {
-      "desc": "A multilingual site for a fertilizer manufacturer, built solo. Internationalization was part of the build — the kind of i18n work I do regularly."
-    },
-    "almiro_eshop": {
-      "desc": "Almiro's online store — same client, bigger machine. Built on a team, but the storefront front end was mine end to end: catalog, product detail, cart. A real shop, not a brochure, where the unglamorous parts have to actually work."
+      "desc": "Multilingual marketing site for a fertilizer manufacturer — built solo, i18n included."
     },
     "aplik": {
-      "desc": "The front end for Aplik, a Slovak firm that builds industrial control and energy systems — water plants, small hydro, the unglamorous machinery that just has to work. My job was the website, not the turbines: a React build, done solo, that makes a deep, technical portfolio legible to people who aren't engineers."
-    },
-    "warm_motion": {
-      "desc": "A small React motion library — the spotlight, magnetic hover, and scroll reveals from this very site, pulled out and made reusable. Typed, tested, tree-shakeable, reduced-motion-aware, and published to npm. The site you're on runs on it."
+      "desc": "React front end for an industrial-controls firm — a deep technical portfolio made legible to non-engineers."
     }
   },
   "approach": {
+    "label": "Approach",
     "title": "How I work",
     "quoteLabel": "Clean code",
     "quote": "Clean code. No clutter.",
     "p1": "I plan before I build. Probably more than is normal — I'll spend hours deciding exactly what a thing should be before I write a line of it. It sounds tedious. It means I rarely have to throw work away.",
     "p2": "I'm not the developer who reinvents what already exists. If there's a good library, I use it. If there isn't, I build it carefully and don't leave a mess. Clean code, no clutter, nothing that's there just to look clever.",
-    "p3": "What you can actually count on: I finish what I start. I hit deadlines. I don't make drama when something breaks — I just fix it. I'm still getting better, and I know it. But the parts that matter on a team — showing up, shipping, being easy to work with — those you don't have to worry about."
+    "p3": "What you can actually count on: I finish what I start. I hit deadlines. I don't make drama when something breaks — I just fix it. I'm still getting better, and I know it. But the parts that matter on a team — showing up, shipping, being easy to work with — those you don't have to worry about.",
+    "stack": {
+      "label": "Everyday stack",
+      "learning": "Currently adding the other side: Node, Express, PostgreSQL — enough back end to meet the API halfway."
+    }
   },
   "about": {
+    "label": "About",
     "title": "Off the clock",
     "quoteLabel": "The whole idea",
     "quote": "One warm lamp. No overhead lights.",
-    "p1": "I'm based in Prague, originally from Bratislava. I write — used to do it more, comedy mostly, the kind where a robot vacuum becomes a personal enemy. Some of that instinct ended up here, in how this site talks.",
-    "p2": "I cook properly. I make playlists like other people keep diaries. I like one warm lamp in the corner and no overhead lights — which, now that I've built this, is apparently also how I design.",
+    "p1": "I'm based in Prague, originally from Bratislava.",
+    "p2": "I like one warm lamp in the corner and no overhead lights — which, as it turns out, is also how I design.",
     "p3": "That's it. No mission statement. If you've read this far, you probably already know whether we'd get along."
   },
   "contact": {
+    "label": "Contact",
     "title": "Get in touch",
-    "line": "Open to remote front-end work. If the project's interesting and the stack is modern, write to me.",
+    "line": "Open to front-end roles — Prague or remote. If there's an admin panel nobody on the team wants to own, we should talk.",
     "email": "marekzska@gmail.com",
-    "github": "GitHub"
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
   },
   "a11y": {
     "skip": "Skip to content",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "langSwitch": "Switch language"
   }
 }

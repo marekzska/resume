@@ -1,11 +1,11 @@
-export type Project = {
-  key: string
+export type Site = {
+  key: 'askura' | 'almiro' | 'aplik'
   name: string
   url: string
   stack: string[]
 }
 
-export const work: Project[] = [
+export const sites: Site[] = [
   {
     key: 'askura',
     name: 'Askura',
@@ -19,21 +19,9 @@ export const work: Project[] = [
     stack: ['Next.js', 'TypeScript', 'i18n', 'Tailwind'],
   },
   {
-    key: 'almiro_eshop',
-    name: 'Almiro E-shop',
-    url: 'https://eshop.almiro.cz',
-    stack: ['Next.js', 'TypeScript', 'Tailwind', 'E-commerce'],
-  },
-  {
     key: 'aplik',
     name: 'Aplik',
     url: 'https://aplik.sk',
     stack: ['React', 'TypeScript', 'Vite'],
-  },
-  {
-    key: 'warm_motion',
-    name: 'warm-motion',
-    url: 'https://www.npmjs.com/package/warm-motion',
-    stack: ['React', 'TypeScript', 'Vitest', 'npm'],
   },
 ]
