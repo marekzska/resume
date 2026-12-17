@@ -17,11 +17,11 @@ export function LanguageToggle() {
   const current = i18n.resolvedLanguage
 
   return (
-    <nav aria-label={t('a11y.langSwitch')} className="flex items-center gap-2 font-sans text-small">
+    <nav aria-label={t('a11y.langSwitch')} className="flex items-center gap-2">
       {LANGS.map((lang, index) => (
         <span key={lang.code} className="flex items-center gap-2">
           {index > 0 && (
-            <span aria-hidden className="text-muted/50">
+            <span aria-hidden className="opacity-50">
               /
             </span>
           )}
@@ -40,8 +40,8 @@ export function LanguageToggle() {
               }
             }}
             className={cn(
-              'transition-colors',
-              current === lang.code ? 'text-parchment' : 'text-muted hover:text-parchment',
+              'py-2 transition-opacity',
+              current !== lang.code && 'opacity-75 hover:opacity-100',
             )}
           >
             {lang.label}

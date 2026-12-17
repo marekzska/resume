@@ -5,11 +5,11 @@ describe('i18n side-effects', () => {
   it('syncs <html lang> and document.title on language change', async () => {
     await i18n.changeLanguage('sk')
     expect(document.documentElement.lang).toBe('sk')
-    expect(document.title).toBe('Marek Žiška — React vývojár pre admin a back-office systémy')
+    expect(document.title).toBe('Marek Žiška — Frontend vývojár')
 
     await i18n.changeLanguage('en')
     expect(document.documentElement.lang).toBe('en')
-    expect(document.title).toBe('Marek Žiška — React Developer for Admin & Back-Office Systems')
+    expect(document.title).toBe('Marek Žiška — Frontend Developer')
   })
 })
 

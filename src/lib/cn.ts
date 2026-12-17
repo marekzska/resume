@@ -10,11 +10,10 @@ const merge = extendTailwindMerge({
       'font-size': [
         'text-display',
         'text-h1',
-        'text-h2',
+        'text-email',
         'text-lead',
         'text-body',
         'text-small',
-        'text-mono-ish',
       ],
     },
   },

@@ -12,7 +12,7 @@ function preloadFonts(): Plugin {
       handler(html, ctx) {
         if (!ctx.bundle) return html
         const fonts = Object.keys(ctx.bundle).filter((file) =>
-          /(fraunces-latin-standard|geist-latin-wght|geist-mono-latin-wght)-normal-[\w-]+\.woff2$/.test(file),
+          /(fraunces-latin-standard|geist-latin-wght)-normal-[\w-]+\.woff2$/.test(file),
         )
         return {
           html,
